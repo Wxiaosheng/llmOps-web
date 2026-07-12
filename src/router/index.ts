@@ -14,7 +14,14 @@ const router = createRouter({
           path: 'space/apps',
           name: 'space-apps-list',
           component: () => import('@/views/space/apps/ListView.vue'),
-        }
+        },
+        {
+          // 应用详情（二级页面）：菜单中不展示，通过 meta.activeMenu 高亮"应用列表"
+          path: 'space/apps/:id',
+          name: 'space-apps-detail',
+          component: () => import('@/views/space/apps/DetailView.vue'),
+          meta: { activeMenu: 'space-apps-list' },
+        },
       ]
     },
     {
