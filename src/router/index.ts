@@ -17,10 +17,12 @@ const router = createRouter({
         },
         {
           // 应用详情（二级页面）：菜单中不展示，通过 meta.activeMenu 高亮"应用列表"
+          // fullBleed：详情页全屏铺满内容区，去掉 BaseLayout 默认 padding
+          // hideSider：详情页隐藏左侧菜单，内容区铺满整宽，给编排三栏更多空间
           path: 'space/apps/:id',
           name: 'space-apps-detail',
           component: () => import('@/views/space/apps/DetailView.vue'),
-          meta: { activeMenu: 'space-apps-list' },
+          meta: { activeMenu: 'space-apps-list', fullBleed: true, hideSider: true },
         },
       ]
     },
